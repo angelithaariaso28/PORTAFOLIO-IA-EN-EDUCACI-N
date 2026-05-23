@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Explorar la IA</title>
+
+  <!-- BOOTSTRAP -->
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+  <!-- GOOGLE FONT -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+    }
+
+    body{
+
+      background:linear-gradient(
+        135deg,
+        #d3fdfd,
+        #defefe,
+        #eafefe,
+        #f4ffff
+      );
+
+      min-height:100vh;
+
+      padding:40px 20px;
+
+      color:#245b66;
+    }
+
+    .main-container{
+
+      max-width:1200px;
+
+      margin:auto;
+    }
+
+    /* HERO */
+
+    .hero-section{
+
+      background:rgba(255,255,255,0.55);
+
+      backdrop-filter:blur(15px);
+
+      border-radius:35px;
+
+      padding:50px;
+
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
+
+      margin-bottom:40px;
+
+      text-align:center;
+    }
+
+    .hero-section h1{
+
+      font-size:3rem;
+
+      font-weight:800;
+
+      margin-bottom:20px;
+
+      color:#4f8d97;
+    }
+
+    .hero-section p{
+
+      font-size:1.1rem;
+
+      line-height:1.9;
+
+      color:#4a6f77;
+
+      margin-bottom:20px;
+
+      text-align:justify;
+    }
+
+    /* VIDEO */
+
+    .video-container{
+
+      position:relative;
+
+      width:100%;
+
+      padding-bottom:56.25%;
+
+      margin:40px auto;
+
+      border-radius:25px;
+
+      overflow:hidden;
+
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .video-container iframe{
+
+      position:absolute;
+
+      width:100%;
+
+      height:100%;
+
+      top:0;
+
+      left:0;
+
+      border:none;
+    }
+
+    /* IMAGEN */
+
+    .ia-image{
+
+      width:100%;
+
+      max-width:950px;
+
+      display:block;
+
+      margin:40px auto;
+
+      border-radius:25px;
+
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+
+      border:6px solid rgba(255,255,255,0.6);
+    }
+
+    /* CAJAS */
+
+    .ia-box{
+
+      background:rgba(255,255,255,0.55);
+
+      backdrop-filter:blur(12px);
+
+      border-radius:30px;
+
+      padding:40px;
+
+      margin-bottom:40px;
+
+      box-shadow:0 8px 20px rgba(0,0,0,0.06);
+    }
+
+    .ia-box h2{
+
+      color:#4f8d97;
+
+      font-weight:700;
+
+      margin-bottom:25px;
+
+      text-align:center;
+    }
+
+    .ia-box p{
+
+      line-height:1.9;
+
+      margin-bottom:20px;
+
+      color:#4a6f77;
+
+      text-align:justify;
+    }
+
+    /* TARJETAS IA */
+
+    .card-ia{
+
+      background:rgba(255,255,255,0.65);
+
+      border:none;
+
+      border-radius:25px;
+
+      padding:25px;
+
+      height:100%;
+
+      text-align:center;
+
+      transition:0.3s;
+
+      box-shadow:0 8px 20px rgba(0,0,0,0.06);
+
+      text-decoration:none;
+
+      display:block;
+    }
+
+    .card-ia:hover{
+
+      transform:translateY(-6px);
+
+      box-shadow:0 12px 25px rgba(0,0,0,0.10);
+    }
+
+    .card-ia h5{
+
+      color:#4f8d97;
+
+      font-weight:700;
+
+      margin-bottom:15px;
+    }
+
+    .card-ia p{
+
+      color:#5b7d84;
+
+      font-size:0.96rem;
+
+      line-height:1.7;
+    }
+
+    /* BOTÓN */
+
+    .btn-back{
+
+      display:inline-block;
+
+      margin-top:20px;
+
+      background:linear-gradient(
+        135deg,
+        #9bcaca,
+        #7fc7cf
+      );
+
+      color:white;
+
+      padding:14px 28px;
+
+      border-radius:50px;
+
+      text-decoration:none;
+
+      font-weight:600;
+
+      transition:0.3s;
+    }
+
+    .btn-back:hover{
+
+      transform:translateY(-3px);
+
+      background:linear-gradient(
+        135deg,
+        #7fc7cf,
+        #9bcaca
+      );
+
+      color:white;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:768px){
+
+      .hero-section{
+
+        padding:30px 20px;
+      }
+
+      .hero-section h1{
+
+        font-size:2.2rem;
+      }
+
+      .ia-box{
+
+        padding:25px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="main-container">
+
+    <!-- HERO -->
+
+    <section class="hero-section">
+
+      <h1>
+        🤖 Explorar la IA
+      </h1>
+
+      <p>
+        La inteligencia artificial (IA) hace parte de muchas actividades
+        que realizamos todos los días, aunque a veces no la notemos.
+        Está presente cuando usamos asistentes virtuales, vemos recomendaciones
+        de videos, utilizamos traductores, desbloqueamos el celular con el rostro
+        o hacemos preguntas a plataformas digitales.
+      </p>
+
+      <p>
+        A través de esta experiencia, los estudiantes podrán reconocer
+        qué es la inteligencia artificial, cuáles son algunos de sus tipos
+        y cómo funciona en diferentes contextos de la vida cotidiana.
+        También descubrirán que existen inteligencias artificiales
+        que crean contenido, reconocen imágenes o voces,
+        predicen información, controlan robots
+        y conversan con las personas.
+      </p>
+
+      <p>
+        Además, se invita a reflexionar sobre el uso responsable y ético
+        de estas tecnologías, comprendiendo que la IA es una herramienta
+        creada para apoyar el aprendizaje, la creatividad y la solución de problemas.
+      </p>
+
+      <!-- VIDEO -->
+
+      <div class="video-container">
+
+        <iframe
+          src="https://www.youtube.com/embed/xnvocqg1J5o"
+          title="Video IA"
+          allowfullscreen>
+        </iframe>
+
+      </div>
+
+      <!-- IMAGEN -->
+
+      <img src="img/exploraia.png"
+           alt="Explorar la IA"
+           class="ia-image">
+
+
+    </section>
+
+    <!-- ACTIVIDAD DE EXPLORACIÓN -->
+
+<section class="ia-box">
+
+  <h2>
+    🚀 Actividad: Explora y compara inteligencias artificiales
+  </h2>
+
+  <p>
+
+    Ahora es momento de convertirte en un explorador digital. 🌟
+
+    Vas a ingresar a diferentes herramientas de inteligencia artificial
+    para observar cómo responden, qué pueden hacer y cómo ayudan
+    en actividades escolares y de la vida cotidiana.
+
+  </p>
+
+  <p>
+
+    Antes de comenzar, recuerda usar las herramientas con respeto,
+    pensamiento crítico y creatividad. La IA puede ayudarte a aprender,
+    pero también es importante analizar si la información que brinda
+    es clara, útil y confiable.
+
+  </p>
+
+  <h3 class="text-center mt-5 mb-4" style="color:#4f8d97; font-weight:700;">
+
+    🧠 Paso a paso para explorar las IA
+
+  </h3>
+
+  <div class="row g-4">
+
+    <div class="col-md-6">
+
+      <div class="card-ia">
+
+        <h5>
+          🔍 Paso 1
+        </h5>
+
+        <p>
+
+          Ingresa a una de las inteligencias artificiales
+          que aparecen más abajo.
+
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+      <div class="card-ia">
+
+        <h5>
+          💬 Paso 2
+        </h5>
+
+        <p>
+
+          Copia el siguiente prompt y pégalo
+          en la herramienta que elegiste.
+
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="col-md-12">
+
+      <div class="card-ia text-start">
+
+        <h5 class="text-center mb-4">
+
+          ✨ Prompt para explorar la IA
+
+        </h5>
+
+        <p style="font-size:1rem; line-height:2;">
+
+          “Explícame qué es la inteligencia artificial
+          con ejemplos de la vida cotidiana.
+          Luego dime cómo puede ayudarme
+          en la escuela y qué cuidados debo tener
+          al usarla.”
+
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+      <div class="card-ia">
+
+        <h5>
+          📝 Paso 3
+        </h5>
+
+        <p>
+
+          Lee la respuesta y analiza:
+          ¿fue clara?, ¿te ayudó?,
+          ¿la información parece confiable?
+
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+      <div class="card-ia">
+
+        <h5>
+          ⚖️ Paso 4
+        </h5>
+
+        <p>
+
+          Compara las respuestas de diferentes IA
+          y descubre cuál te gustó más
+          y por qué.
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+    <!-- IA PARA EXPLORAR -->
+
+    <section class="ia-box">
+
+      <h2>
+        🌟 Inteligencias Artificiales para Explorar
+      </h2>
+
+      <div class="row g-4">
+
+        <!-- MICROSOFT COPILOT -->
+
+        <div class="col-md-6 col-lg-4">
+
+          <a href="https://copilot.microsoft.com/"
+             target="_blank"
+             class="card-ia">
+
+            <h5>
+              Microsoft Copilot
+            </h5>
+
+            <p>
+              Ayuda a buscar información,
+              generar textos,
+              resumir contenido
+              y apoyar tareas escolares.
+            </p>
+
+          </a>
+
+        </div>
+
+        <!-- GEMINI -->
+
+        <div class="col-md-6 col-lg-4">
+
+          <a href="https://gemini.google.com/"
+             target="_blank"
+             class="card-ia">
+
+            <h5>
+              Gemini
+            </h5>
+
+            <p>
+              Permite conversar,
+              responder preguntas,
+              crear ideas
+              y apoyar procesos de aprendizaje.
+            </p>
+
+          </a>
+
+        </div>
+
+        <!-- CHATGPT -->
+
+        <div class="col-md-6 col-lg-4">
+
+          <a href="https://chatgpt.com/"
+             target="_blank"
+             class="card-ia">
+
+            <h5>
+              ChatGPT
+            </h5>
+
+            <p>
+              Puede responder preguntas,
+              explicar temas,
+              crear historias
+              y ayudar en actividades académicas.
+            </p>
+
+          </a>
+
+        </div>
+
+        <!-- NOTEBOOKLM -->
+
+        <div class="col-md-6 col-lg-6">
+
+          <a href="https://notebooklm.google.com/"
+             target="_blank"
+             class="card-ia">
+
+            <h5>
+              NotebookLM
+            </h5>
+
+            <p>
+              Ayuda a organizar información,
+              resumir documentos
+              y comprender textos de estudio.
+            </p>
+
+          </a>
+
+        </div>
+
+        <!-- CANVA -->
+
+        <div class="col-md-6 col-lg-6">
+
+          <a href="https://www.canva.com/magic-write/"
+             target="_blank"
+             class="card-ia">
+
+            <h5>
+              Canva Magic Write
+            </h5>
+
+            <p>
+              Permite crear textos,
+              ideas creativas
+              y diseños de manera rápida y sencilla.
+            </p>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- CONTENEDOR CENTRADO -->
+
+<div class="main-container">
+
+  <!-- PADLET -->
+
+  <section class="ia-box mt-5">
+
+    <h2 class="text-center">
+      💬 Comparte tu experiencia
+    </h2>
+
+    <p class="text-center mb-5">
+
+      Después de explorar las herramientas de inteligencia artificial,
+      participa en el Padlet del curso y responde las siguientes preguntas.
+
+    </p>
+
+    <div class="row justify-content-center g-4">
+
+      <!-- PREGUNTA 1 -->
+
+      <div class="col-md-5">
+
+        <div class="card-ia h-100 text-center">
+
+          <h5>
+            ❓ ¿Cómo te parecieron las herramientas IA?
+          </h5>
+
+        </div>
+
+      </div>
+
+      <!-- PREGUNTA 2 -->
+
+      <div class="col-md-5">
+
+        <div class="card-ia h-100 text-center">
+
+          <h5>
+            🌟 ¿Cuál te gustó más?
+          </h5>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- BOTÓN PADLET -->
+
+    <div class="text-center mt-5">
+
+      <a href="https://padlet.com/angelithaariaso28/explora-la-ia-8yaaerlf8qeu2fjs"
+         target="_blank"
+         class="btn-back">
+
+        📌 Ir al Padlet
+
+      </a>
+
+    </div>
+
+    <!-- BOTÓN VOLVER -->
+
+    <div class="text-center mt-4">
+
+      <a href="ruta.html" class="btn-back">
+
+        ⬅ Volver a la ruta de aprendizaje
+
+      </a>
+
+    </div>
+
+  </section>
+
+</div>
+
+
+
+</div>
+</body>
+
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Ruta de Aprendizaje IA</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Fuente -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      background: linear-gradient(
+        135deg,
+        #efcfe3,
+        #eaf2d7,
+        #b3dee2
+      );
+      min-height:100vh;
+      overflow-x:hidden;
+      position:relative;
+    }
+
+    /* BLOBS DECORATIVOS */
+
+    .blob{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(60px);
+      opacity:0.5;
+      z-index:-1;
+      animation:float 8s ease-in-out infinite;
+    }
+
+    .blob1{
+      width:300px;
+      height:300px;
+      background:#e27396;
+      top:-100px;
+      left:-100px;
+    }
+
+    .blob2{
+      width:350px;
+      height:350px;
+      background:#ea9ab2;
+      bottom:-100px;
+      right:-100px;
+    }
+
+    .blob3{
+      width:250px;
+      height:250px;
+      background:#b3dee2;
+      top:40%;
+      left:60%;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0px);
+      }
+
+      50%{
+        transform:translateY(-20px);
+      }
+
+      100%{
+        transform:translateY(0px);
+      }
+    }
+
+    /* BOTÓN FLOTANTE */
+
+    .back-button{
+      position:fixed;
+      top:20px;
+      left:20px;
+      width:60px;
+      height:60px;
+      background:rgba(255,255,255,0.4);
+      backdrop-filter:blur(15px);
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-decoration:none;
+      color:#444;
+      font-size:28px;
+      font-weight:bold;
+      box-shadow:0 8px 20px rgba(0,0,0,0.1);
+      transition:0.3s;
+      z-index:999;
+    }
+
+    .back-button:hover{
+      transform:scale(1.1);
+      background:white;
+      color:#e27396;
+    }
+
+    /* HERO */
+
+    .hero{
+      padding:100px 20px 50px;
+      text-align:center;
+    }
+
+    .hero h1{
+      font-size:3rem;
+      font-weight:700;
+      color:#444;
+      margin-bottom:20px;
+    }
+
+    .hero p{
+      max-width:800px;
+      margin:auto;
+      font-size:1.1rem;
+      color:#555;
+      line-height:1.8;
+    }
+
+    /* TARJETA GLASS */
+
+    .glass-card{
+      background:rgba(255,255,255,0.35);
+      backdrop-filter:blur(15px);
+      border-radius:35px;
+      padding:40px;
+      box-shadow:0 10px 40px rgba(0,0,0,0.1);
+      margin-bottom:60px;
+    }
+
+    /* IMAGEN */
+
+    .ruta-img{
+      width:100%;
+      border-radius:25px;
+      transition:0.4s;
+      box-shadow:0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .ruta-img:hover{
+      transform:scale(1.02);
+    }
+
+    /* TIMELINE */
+
+    .timeline{
+      margin-top:60px;
+    }
+
+    .timeline-title{
+      text-align:center;
+      margin-bottom:40px;
+      color:#444;
+      font-weight:700;
+    }
+
+    .timeline-item{
+      background:rgba(255,255,255,0.7);
+      border-radius:25px;
+      padding:25px;
+      margin-bottom:25px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.08);
+      transition:0.3s;
+    }
+
+    .timeline-item:hover{
+      transform:translateY(-5px);
+    }
+
+    .numero{
+      width:60px;
+      height:60px;
+      border-radius:50%;
+      background:#e27396;
+      color:white;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.4rem;
+      font-weight:bold;
+      margin-bottom:15px;
+    }
+
+    .timeline-item h3{
+      color:#444;
+      font-weight:600;
+    }
+
+    .timeline-item p{
+      color:#666;
+      margin-bottom:0;
+    }
+
+    /* RETO */
+
+    .reto-box{
+      background:linear-gradient(
+        135deg,
+        #e27396,
+        #ea9ab2
+      );
+      color:white;
+      border-radius:30px;
+      padding:35px;
+      margin-top:50px;
+      text-align:center;
+      box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .reto-box h2{
+      font-weight:700;
+      margin-bottom:20px;
+    }
+
+    /* BOTÓN FINAL */
+
+    .btn-volver{
+      background:#e27396;
+      color:white;
+      padding:15px 30px;
+      border-radius:50px;
+      text-decoration:none;
+      font-weight:600;
+      display:inline-block;
+      margin-top:40px;
+      transition:0.3s;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .btn-volver:hover{
+      background:#d45d82;
+      transform:translateY(-3px);
+      color:white;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:768px){
+
+      .hero h1{
+        font-size:2.2rem;
+      }
+
+      .glass-card{
+        padding:25px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- BLOBS -->
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+
+  <!-- BOTÓN VOLVER -->
+  <a href="index.html" class="back-button">
+    ←
+  </a>
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <h1>Ruta de Aprendizaje IA</h1>
+
+    <p>
+      Explora paso a paso cómo aprender sobre inteligencia artificial,
+      pensamiento crítico, validación de información y uso ético de la tecnología
+      mediante experiencias dinámicas y reflexivas.
+    </p>
+
+  </section>
+
+  <!-- CONTENIDO -->
+  <div class="container">
+
+    <div class="glass-card">
+
+      <!-- IMAGEN -->
+      <img src="img/ruta.png"
+           alt="Ruta de aprendizaje IA"
+           class="ruta-img">
+
+      <!-- TIMELINE -->
+      <div class="timeline">
+
+        <h2 class="timeline-title">
+          Etapas de la Ruta
+        </h2>
+        
+<!-- PASO 1 -->
+<a href="explora.html" class="timeline-card-link">
+
+  <div class="timeline-item">
+
+    <div class="numero">1</div>
+
+    <h3>Explorar la IA</h3>
+
+    <p>
+      Reconocer qué es la inteligencia artificial
+      y cómo aparece en la vida cotidiana.
+    </p>
+
+  </div>
+
+</a>
+
+
+        <!-- PASO 2 -->
+         <a href="prompts.html" class="timeline-card-link">
+
+        <div class="timeline-item">
+
+          <div class="numero">2</div>
+
+          <h3>Crear Prompts</h3>
+
+          <p>
+            Aprender a escribir instrucciones claras y educativas
+            para interactuar con herramientas de IA.
+          </p>
+
+        </div>
+
+</div>
+</a>
+
+        <!-- PASO 3 -->
+          <a href="valida.html" class="timeline-card-link">
+
+        <div class="timeline-item">
+
+          <div class="numero">3</div>
+
+          <h3>Validar Información</h3>
+
+          <p>
+            Comparar respuestas, verificar fuentes y detectar
+            información falsa o engañosa.
+          </p>
+
+        </div>
+</a>
+
+        <a href="critico.html" class="timeline-card-link">
+        <div class="timeline-item">
+
+          <div class="numero">4</div>
+
+          <h3>Pensamiento Crítico</h3>
+
+          <p>
+            Reflexionar sobre cómo usar la IA de forma responsable,
+            ética y consciente.
+          </p>
+
+        </div>
+</a>
+       <a href="final.html" class="timeline-card-link"><!-- PASO 5 -->
+        <div class="timeline-item">
+
+          <div class="numero">5</div>
+
+          <h3>Proyecto Final</h3>
+
+          <p>
+            Resolver un reto de la comunidad usando inteligencia
+            artificial como herramienta de apoyo.
+          </p>
+
+        </div>
+
+      </div>
+      </a> 
+
+      <!-- BOTÓN -->
+      <div class="text-center">
+
+        <a href="index.html" class="btn-volver">
+          Volver al inicio
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+
+</html>

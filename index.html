@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Aula Inteligente IA</title>
+
+  <!-- GOOGLE FONT -->
+
+  <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+  <!-- BOOTSTRAP -->
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+  <!-- ICONOS -->
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+        rel="stylesheet">
+
+  <!-- AOS -->
+
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
+        rel="stylesheet">
+
+  <style>
+
+    *{
+
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+
+      background:linear-gradient(
+        135deg,
+        #f7f3ff,
+        #efe7ff,
+        #e6dcff
+      );
+
+      overflow-x:hidden;
+    }
+
+    /* SCROLL */
+
+    html{
+
+      scroll-behavior:smooth;
+    }
+
+    /* HERO */
+
+    .topbar{
+
+      width:100%;
+
+      min-height:100vh;
+
+      display:flex;
+
+      justify-content:center;
+
+      align-items:center;
+
+      text-align:center;
+
+      padding:80px 20px;
+
+      background:
+      radial-gradient(circle at top left,#d8c8ff 0%,transparent 30%),
+      radial-gradient(circle at bottom right,#c5d8ff 0%,transparent 30%),
+      linear-gradient(
+        135deg,
+        #f7f3ff,
+        #efe7ff,
+        #e7dcff
+      );
+    }
+
+    .header-content{
+
+      max-width:1000px;
+    }
+
+    .welcome-text{
+
+      font-size:1.2rem;
+
+      color:#7c6cb8;
+
+      font-weight:600;
+
+      margin-bottom:20px;
+    }
+
+    .main-title{
+
+      font-size:4rem;
+
+      font-weight:800;
+
+      line-height:1.2;
+
+      color:#5b3ea8;
+
+      margin-bottom:25px;
+    }
+
+    .main-title span{
+
+      background:linear-gradient(
+        90deg,
+        #8b5cf6,
+        #6366f1
+      );
+
+      -webkit-background-clip:text;
+
+      -webkit-text-fill-color:transparent;
+    }
+
+    .subtitle{
+
+      font-size:1.2rem;
+
+      line-height:1.9;
+
+      color:#6b7280;
+
+      max-width:850px;
+
+      margin:auto;
+    }
+
+    /* SECCIONES */
+
+    .section-card{
+
+      background:rgba(255,255,255,0.65);
+
+      backdrop-filter:blur(18px);
+
+      border-radius:40px;
+
+      padding:60px;
+
+      margin:70px auto;
+
+      width:92%;
+
+      box-shadow:0 10px 40px rgba(0,0,0,0.08);
+    }
+
+    /* TITULOS */
+
+    .hero-title{
+
+      font-size:3rem;
+
+      font-weight:800;
+
+      color:#5b3ea8;
+
+      text-align:center;
+
+      margin-bottom:25px;
+    }
+
+    .hero-text{
+
+      font-size:1.15rem;
+
+      line-height:2;
+
+      color:#6b7280;
+
+      text-align:center;
+
+      max-width:900px;
+
+      margin:auto;
+    }
+
+    /* BOTON RUTA */
+
+    .btn-ruta-star{
+
+      display:inline-block;
+
+      margin-top:45px;
+
+      background:linear-gradient(
+        135deg,
+        #8b5cf6,
+        #6366f1
+      );
+
+      color:white;
+
+      text-decoration:none;
+
+      padding:22px 45px;
+
+      border-radius:80px;
+
+      font-size:1.3rem;
+
+      font-weight:700;
+
+      transition:0.35s;
+
+      box-shadow:0 12px 25px rgba(99,102,241,0.25);
+    }
+
+    .btn-ruta-star:hover{
+
+      transform:translateY(-6px) scale(1.03);
+
+      color:white;
+
+      background:linear-gradient(
+        135deg,
+        #7c3aed,
+        #4f46e5
+      );
+    }
+
+    /* PDF SECTION */
+
+    .pdf-section{
+
+      margin-top:70px;
+    }
+
+    .pdf-title{
+
+      text-align:center;
+
+      font-size:2.5rem;
+
+      font-weight:800;
+
+      color:#5b3ea8;
+
+      margin-bottom:20px;
+    }
+
+    .pdf-subtitle{
+
+      text-align:center;
+
+      max-width:900px;
+
+      margin:auto;
+
+      line-height:1.9;
+
+      color:#6b7280;
+
+      margin-bottom:50px;
+    }
+
+    .pdf-grid{
+
+      display:flex;
+
+      justify-content:center;
+
+      gap:25px;
+
+      flex-wrap:wrap;
+    }
+
+    .pdf-card{
+
+      width:240px;
+
+      min-height:170px;
+
+      background:linear-gradient(
+        135deg,
+        #b794f4,
+        #9f7aea
+      );
+
+      border-radius:35px;
+
+      text-decoration:none;
+
+      color:white;
+
+      padding:30px 20px;
+
+      display:flex;
+
+      align-items:center;
+
+      justify-content:center;
+
+      text-align:center;
+
+      font-size:1.2rem;
+
+      font-weight:700;
+
+      transition:0.35s;
+
+      box-shadow:0 12px 25px rgba(0,0,0,0.10);
+    }
+
+    .pdf-card:hover{
+
+      transform:translateY(-8px);
+
+      color:white;
+
+      background:linear-gradient(
+        135deg,
+        #8b5cf6,
+        #6366f1
+      );
+    }
+
+    /* IMAGEN */
+
+    .image-panel{
+
+      width:100%;
+
+      text-align:center;
+    }
+
+    .image-panel img{
+
+      width:100%;
+
+      max-width:950px;
+
+      border-radius:35px;
+
+      box-shadow:0 12px 30px rgba(0,0,0,0.12);
+
+      transition:0.4s;
+    }
+
+    .image-panel img:hover{
+
+      transform:scale(1.01);
+    }
+
+    /* STATS */
+
+    .stats-container{
+
+      display:flex;
+
+      justify-content:center;
+
+      gap:25px;
+
+      flex-wrap:wrap;
+
+      margin-top:50px;
+    }
+
+    .stat-card{
+
+      width:280px;
+
+      border-radius:35px;
+
+      padding:35px 25px;
+
+      text-align:center;
+
+      color:white;
+
+      box-shadow:0 12px 25px rgba(0,0,0,0.08);
+
+      transition:0.35s;
+    }
+
+    .stat-card:hover{
+
+      transform:translateY(-6px);
+    }
+
+    .pastel-green{
+
+      background:linear-gradient(
+        135deg,
+        #7dd3c7,
+        #5eead4
+      );
+    }
+
+    .pastel-pink{
+
+      background:linear-gradient(
+        135deg,
+        #f9a8d4,
+        #f472b6
+      );
+    }
+
+    .pastel-blue{
+
+      background:linear-gradient(
+        135deg,
+        #93c5fd,
+        #60a5fa
+      );
+    }
+
+    .stat-icon{
+
+      font-size:3rem;
+
+      margin-bottom:18px;
+    }
+
+    .stat-card p{
+
+      font-size:1.1rem;
+
+      margin-bottom:10px;
+    }
+
+    .stat-card h3{
+
+      font-size:2.5rem;
+
+      font-weight:800;
+    }
+
+    /* INSIGNIAS */
+
+    .badge-intro{
+
+      margin-top:30px;
+    }
+
+    .badge-title{
+
+      font-size:2.5rem;
+
+      color:#5b3ea8;
+
+      font-weight:800;
+
+      margin-bottom:20px;
+    }
+
+    .badge-text{
+
+      font-size:1.1rem;
+
+      color:#6b7280;
+
+      max-width:850px;
+
+      margin:auto;
+
+      line-height:1.9;
+    }
+
+    .badge-grid{
+
+      margin-top:60px;
+    }
+
+    .badge-card{
+
+      border-radius:35px;
+
+      padding:40px 30px;
+
+      text-align:center;
+
+      transition:0.35s;
+
+      height:100%;
+
+      color:#4b5563;
+    }
+
+    .badge-card:hover{
+
+      transform:translateY(-8px);
+    }
+
+    .badge-icon{
+
+      font-size:4rem;
+    }
+
+    .badge-card h5{
+
+      font-size:1.5rem;
+
+      font-weight:700;
+
+      margin-top:20px;
+
+      margin-bottom:15px;
+    }
+
+    .badge-card p{
+
+      line-height:1.8;
+    }
+
+    .bg-soft-purple{
+
+      background:linear-gradient(
+        135deg,
+        #ede9fe,
+        #ddd6fe
+      );
+    }
+
+    .bg-soft-green{
+
+      background:linear-gradient(
+        135deg,
+        #d1fae5,
+        #a7f3d0
+      );
+    }
+
+    .bg-soft-blue{
+
+      background:linear-gradient(
+        135deg,
+        #dbeafe,
+        #bfdbfe
+      );
+    }
+
+    .text-purple{
+
+      color:#7c3aed;
+    }
+
+    .text-green{
+
+      color:#10b981;
+    }
+
+    .text-blue{
+
+      color:#3b82f6;
+    }
+
+    /* FOOTER */
+
+    footer{
+
+      text-align:center;
+
+      padding:50px 20px;
+
+      color:#6b7280;
+
+      font-size:0.95rem;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:768px){
+
+      .main-title{
+
+        font-size:2.5rem;
+      }
+
+      .hero-title{
+
+        font-size:2rem;
+      }
+
+      .section-card{
+
+        padding:35px 25px;
+      }
+
+      .pdf-card{
+
+        width:100%;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- HERO -->
+
+  <header class="topbar">
+
+    <div class="header-content"
+         data-aos="zoom-in">
+
+      <p class="welcome-text">
+
+        ✨ Bienvenido
+
+      </p>
+
+      <h1 class="main-title">
+
+        Aula Inteligente:
+        <span>IA para Transformar el Aprendizaje</span>
+
+      </h1>
+
+      <p class="subtitle">
+
+        Una propuesta pedagógica para fortalecer
+        el pensamiento crítico y el aprendizaje significativo.
+
+      </p>
+
+    </div>
+
+  </header>
+
+  <!-- INTRO -->
+
+  
+  <!-- PDF -->
+
+  <section class="section-card pdf-section"
+           data-aos="fade-up">
+
+    <h2 class="pdf-title">
+
+      🌟 Recursos para aprender sobre IA
+
+    </h2>
+
+    <p class="pdf-subtitle">
+
+      Explora estos materiales interactivos
+      y fortalece tus habilidades digitales.
+
+    </p>
+
+    <div class="pdf-grid">
+
+      <a href="pdf/pensamiento.pdf"
+         target="_blank"
+         class="pdf-card">
+
+        🤖 Pensamiento crítico
+
+      </a>
+
+      <a href="pdf/verificacion.pdf"
+         target="_blank"
+         class="pdf-card">
+
+        🔍 Verificación de información
+
+      </a>
+
+      <a href="pdf/etico.pdf"
+         target="_blank"
+         class="pdf-card">
+
+        ⚖️ Uso ético de la IA
+
+      </a>
+
+      <a href="pdf/autonomo.pdf"
+         target="_blank"
+         class="pdf-card">
+
+        🧠 Aprendizaje autónomo
+
+      </a>
+
+      <a href="pdf/acolaborativo.pdf"
+         target="_blank"
+         class="pdf-card">
+
+        👥 Aprendizaje colaborativo
+
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- IMAGEN -->
+
+  <section class="section-card"
+           data-aos="fade-up">
+
+    <h2 class="hero-title">
+
+      Aprende con casos,
+      desafíos y proyectos
+
+    </h2>
+
+    <div class="image-panel">
+
+      <img src="img/inicio.png"
+           alt="IA Educativa">
+
+    </div>
+
+  </section>
+  <section class="section-card"
+           data-aos="fade-up">
+
+    <h1 class="hero-title">
+
+      Descubre la IA con creatividad,
+      ética y trabajo en equipo.
+
+    </h1>
+
+    <p class="hero-text">
+
+      Una experiencia moderna para estudiantes
+      de 12 a 15 años en el aula multigrado,
+      con materiales, prompts y reflexiones
+      diseñadas para aprender con confianza.
+
+    </p>
+
+    <div class="text-center">
+
+      <a href="ruta.html"
+         class="btn-ruta-star">
+
+        ⭐ Ver ruta de aprendizaje ⭐
+
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- ESTADISTICAS -->
+
+  <section class="section-card"
+           data-aos="fade-up">
+
+    <div class="stats-container">
+
+      <div class="stat-card pastel-green">
+
+        <div class="stat-icon">
+
+          <i class="bi bi-people"></i>
+
+        </div>
+
+        <p>
+
+          Estudiantes activos
+
+        </p>
+
+        <h3>
+
+          11
+
+        </h3>
+
+      </div>
+
+      <div class="stat-card pastel-pink">
+
+        <div class="stat-icon">
+
+          <i class="bi bi-check2-circle"></i>
+
+        </div>
+
+        <p>
+
+          Actividades
+
+        </p>
+
+        <h3>
+
+          10
+
+        </h3>
+
+      </div>
+
+      <div class="stat-card pastel-blue">
+
+        <div class="stat-icon">
+
+          <i class="bi bi-chat-left-text"></i>
+
+        </div>
+
+        <p>
+
+          Prompts disponibles
+
+        </p>
+
+        <h3>
+
+          6
+
+        </h3>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- INSIGNIAS -->
+
+  <section class="section-card"
+           data-aos="fade-up">
+
+    <div class="badge-intro text-center">
+
+      <h2 class="badge-title">
+
+        🌟 Desbloquea tus insignias digitales
+
+      </h2>
+
+      <p class="badge-text">
+
+        Cada reto superado te acerca
+        a convertirte en un verdadero
+        agente digital del futuro.
+
+      </p>
+
+    </div>
+
+    <div class="row justify-content-center g-4 mt-5">
+
+      <div class="col-md-6 col-xl-4">
+
+        <div class="badge-card bg-soft-purple">
+
+          <div class="badge-icon text-purple">
+
+            <i class="bi bi-star-fill"></i>
+
+          </div>
+
+          <h5>
+
+            Insignia Ética
+
+          </h5>
+
+          <p>
+
+            Aprende a usar la IA
+            con responsabilidad.
+
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-6 col-xl-4">
+
+        <div class="badge-card bg-soft-green">
+
+          <div class="badge-icon text-green">
+
+            <i class="bi bi-lightbulb-fill"></i>
+
+          </div>
+
+          <h5>
+
+            Desafío Creativo
+
+          </h5>
+
+          <p>
+
+            Diseña proyectos innovadores
+            usando inteligencia artificial.
+
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-6 col-xl-4">
+
+        <div class="badge-card bg-soft-blue">
+
+          <div class="badge-icon text-blue">
+
+            <i class="bi bi-trophy-fill"></i>
+
+          </div>
+
+          <h5>
+
+            Nivel Colaborativo
+
+          </h5>
+
+          <p>
+
+            Trabaja en equipo
+            y crea soluciones.
+
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    Diseñado para estudiantes de 12 a 15 años
+    con énfasis en creatividad,
+    ética y aprendizaje activo.
+
+  </footer>
+
+  <!-- SCRIPTS -->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+  <script>
+
+    AOS.init({
+
+      duration:1000,
+      once:true
+
+    });
+
+  </script>
+
+</body>
+
+</html>
