@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Validación de la Información</title>
+
+    <!-- BOOTSTRAP -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- GOOGLE FONT -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        *{
+
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+
+            background:linear-gradient(
+                135deg,
+                #ecfdf5,
+                #d1fae5,
+                #bbf7d0
+            );
+
+            min-height:100vh;
+
+            padding:40px 20px;
+        }
+
+        .main-container{
+
+            max-width:1300px;
+
+            margin:auto;
+        }
+
+        /* HERO */
+
+        .hero-box{
+
+            background:rgba(255,255,255,0.60);
+
+            backdrop-filter:blur(15px);
+
+            border-radius:35px;
+
+            padding:45px;
+
+            text-align:center;
+
+            box-shadow:0 10px 30px rgba(0,0,0,0.08);
+
+            margin-bottom:50px;
+        }
+
+        .hero-box img{
+
+            width:100%;
+
+            max-width:1000px;
+
+            border-radius:30px;
+
+            margin-bottom:35px;
+
+            box-shadow:0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .hero-box h1{
+
+            color:#047857;
+
+            font-size:3rem;
+
+            font-weight:800;
+
+            margin-bottom:25px;
+        }
+
+        .hero-box p{
+
+            color:#065f46;
+
+            font-size:1.08rem;
+
+            line-height:1.9;
+
+            margin-bottom:20px;
+        }
+
+        /* CAJAS */
+
+        .content-box{
+
+            background:rgba(255,255,255,0.60);
+
+            backdrop-filter:blur(15px);
+
+            border-radius:30px;
+
+            padding:40px;
+
+            margin-top:40px;
+
+            box-shadow:0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .content-box h2{
+
+            color:#047857;
+
+            font-weight:800;
+
+            margin-bottom:25px;
+
+            text-align:center;
+        }
+
+        .content-box p{
+
+            color:#065f46;
+
+            line-height:1.9;
+
+            margin-bottom:18px;
+        }
+
+        /* IMÁGENES */
+
+        .img-taller{
+
+            width:100%;
+
+            max-width:950px;
+
+            border-radius:25px;
+
+            margin:30px auto;
+
+            display:block;
+
+            box-shadow:0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        /* LISTAS */
+
+        .tips-list{
+
+            margin-top:25px;
+
+            padding-left:20px;
+        }
+
+        .tips-list li{
+
+            margin-bottom:16px;
+
+            line-height:1.8;
+
+            color:#065f46;
+        }
+
+        /* FUENTES */
+
+        .sources-grid{
+
+            margin-top:35px;
+        }
+
+        .source-card{
+
+            background:white;
+
+            border-radius:25px;
+
+            padding:25px;
+
+            height:100%;
+
+            box-shadow:0 8px 20px rgba(0,0,0,0.06);
+
+            transition:0.3s;
+        }
+
+        .source-card:hover{
+
+            transform:translateY(-6px);
+        }
+
+        .source-card h5{
+
+            color:#047857;
+
+            font-weight:700;
+
+            margin-bottom:15px;
+        }
+
+        .source-card p{
+
+            color:#065f46;
+
+            font-size:0.97rem;
+        }
+
+        .btn-source{
+
+            display:inline-block;
+
+            margin-top:15px;
+
+            background:#10b981;
+
+            color:white;
+
+            padding:10px 20px;
+
+            border-radius:50px;
+
+            text-decoration:none;
+
+            font-weight:600;
+
+            transition:0.3s;
+        }
+
+        .btn-source:hover{
+
+            background:#059669;
+
+            color:white;
+
+            transform:translateY(-2px);
+        }
+
+        /* BOTÓN VOLVER */
+
+        .btn-back{
+
+            display:inline-block;
+
+            margin-top:45px;
+
+            background:#047857;
+
+            color:white;
+
+            padding:16px 35px;
+
+            border-radius:50px;
+
+            text-decoration:none;
+
+            font-weight:700;
+
+            transition:0.3s;
+
+            box-shadow:0 8px 20px rgba(4,120,87,0.25);
+        }
+
+        .btn-back:hover{
+
+            background:#065f46;
+
+            color:white;
+
+            transform:translateY(-3px);
+        }
+
+        @media(max-width:768px){
+
+            .hero-box h1{
+
+                font-size:2rem;
+            }
+
+            .hero-box,
+            .content-box{
+
+                padding:25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <!-- HERO -->
+
+        <section class="hero-box">
+
+            <img src="img/ver1.png"
+                 alt="Validación de la información">
+
+            <h1>
+
+                🔍 ¿Qué es validar la información?
+
+            </h1>
+
+            <p>
+
+                Hoy en día usamos internet y herramientas de inteligencia artificial
+                para aprender muchas cosas, hacer tareas y resolver dudas.
+                Sin embargo, no toda la información que aparece es verdadera.
+
+            </p>
+
+            <p>
+
+                Algunas veces puede estar incompleta,
+                desactualizada o incluso ser falsa.
+
+            </p>
+
+            <p>
+
+                Validar la información significa revisar si lo que leemos
+                o escuchamos es confiable y correcto.
+
+            </p>
+
+            <p>
+
+                Para hacerlo, debemos comparar información en diferentes páginas,
+                revisar quién escribió el contenido y verificar si existen pruebas
+                o fuentes reales que apoyen lo que se dice.
+
+            </p>
+
+            <p>
+
+                La inteligencia artificial puede ayudarnos mucho,
+                pero también puede equivocarse.
+                Por eso es importante usar nuestro pensamiento crítico,
+                hacer preguntas y no creer todo inmediatamente.
+
+            </p>
+
+            <p>
+
+                Cuando verificamos la información,
+                tomamos mejores decisiones y aprendemos
+                de manera más segura y responsable.
+
+            </p>
+
+        </section>
+
+        <!-- INVESTIGADOR DIGITAL -->
+
+        <section class="content-box">
+
+            <h2>
+
+                🧠 ¿Cómo ser un buen investigador digital?
+
+            </h2>
+
+            <ul class="tips-list">
+
+                <li>
+                    ✅ Leer con atención.
+                </li>
+
+                <li>
+                    ✅ Comparar varias fuentes.
+                </li>
+
+                <li>
+                    ✅ Buscar información actualizada.
+                </li>
+
+                <li>
+                    ✅ Revisar si la página es confiable.
+                </li>
+
+                <li>
+                    ✅ Pensar antes de compartir información.
+                </li>
+
+            </ul>
+
+        </section>
+
+        <!-- TALLER -->
+
+        <section class="content-box">
+
+            <h2>
+
+                🕵️ ¡Misión especial! Taller de validación de la información
+
+            </h2>
+
+            <img src="img/ver2.png"
+                 alt="Taller validación"
+                 class="img-taller">
+
+            <p>
+
+                En este taller te convertirás en un detective digital.
+                Tu misión será observar dos situaciones diferentes
+                y descubrir cuál contiene información errónea o engañosa.
+
+            </p>
+
+            <p>
+
+                Para lograrlo, deberás leer con atención,
+                analizar las pistas y pensar críticamente
+                antes de elegir tu respuesta.
+
+            </p>
+
+            <p>
+
+                Recuerda que las noticias falsas,
+                los mensajes exagerados o la información sin pruebas
+                pueden confundir a las personas.
+
+            </p>
+
+            <p>
+
+                No se trata solo de responder rápido,
+                sino de aprender a verificar la información
+                como lo hacen los verdaderos investigadores.
+
+            </p>
+
+            <p>
+
+                Usa tu lógica, compara ideas y revisa
+                si la información parece confiable.
+
+            </p>
+
+            <p>
+
+                ¡Demuestra que puedes usar la inteligencia artificial
+                y el internet de manera inteligente,
+                segura y responsable!
+
+            </p>
+
+        </section>
+
+        <!-- TIPS -->
+
+        <section class="content-box">
+
+            <h2>
+
+                💡 Tips para validar información en internet e IA
+
+            </h2>
+
+            <ul class="tips-list">
+
+                <li>
+                    ✅ Lee más de una fuente.
+                    No te quedes solo con la primera respuesta.
+                </li>
+
+                <li>
+                    ✅ Revisa quién escribió la información.
+                </li>
+
+                <li>
+                    ✅ Observa la fecha de publicación.
+                </li>
+
+                <li>
+                    ✅ Desconfía de títulos exagerados.
+                </li>
+
+                <li>
+                    ✅ Busca pruebas o evidencias.
+                </li>
+
+                <li>
+                    ✅ Pregunta y compara.
+                </li>
+
+            </ul>
+
+        </section>
+
+        <!-- FUENTES -->
+
+        <section class="content-box">
+
+            <h2>
+
+                🌐 Fuentes confiables para verificar información
+
+            </h2>
+
+            <div class="row g-4 sources-grid">
+
+                <!-- GOOGLE ACADÉMICO -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="source-card">
+
+                        <h5>
+                            Google Académico
+                        </h5>
+
+                        <p>
+                            Busca investigaciones, artículos científicos y estudios.
+                        </p>
+
+                        <a href="https://scholar.google.com/"
+                           target="_blank"
+                           class="btn-source">
+
+                            Visitar
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- NATIONAL GEOGRAPHIC -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="source-card">
+
+                        <h5>
+                            National Geographic
+                        </h5>
+
+                        <p>
+                            Información confiable sobre ciencia y naturaleza.
+                        </p>
+
+                        <a href="https://www.nationalgeographicla.com/"
+                           target="_blank"
+                           class="btn-source">
+
+                            Visitar
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- BBC -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="source-card">
+
+                        <h5>
+                            BBC News Mundo
+                        </h5>
+
+                        <p>
+                            Noticias verificadas y actualizadas.
+                        </p>
+
+                        <a href="https://www.bbc.com/mundo"
+                           target="_blank"
+                           class="btn-source">
+
+                            Visitar
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- COLOMBIACHECK -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="source-card">
+
+                        <h5>
+                            ColombiaCheck
+                        </h5>
+
+                        <p>
+                            Verificación de noticias e información falsa.
+                        </p>
+
+                        <a href="https://colombiacheck.com/"
+                           target="_blank"
+                           class="btn-source">
+
+                            Visitar
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- WIKIPEDIA -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="source-card">
+
+                        <h5>
+                            Wikipedia
+                        </h5>
+
+                        <p>
+                            Úsala como inicio, pero revisa también sus fuentes.
+                        </p>
+
+                        <a href="https://es.wikipedia.org/"
+                           target="_blank"
+                           class="btn-source">
+
+                            Visitar
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- UNICEF -->
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="source-card">
+
+                        <h5>
+                            UNICEF
+                        </h5>
+
+                        <p>
+                            Información confiable sobre educación y bienestar.
+                        </p>
+
+                        <a href="https://www.unicef.org/es"
+                           target="_blank"
+                           class="btn-source">
+
+                            Visitar
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- BOTÓN -->
+
+            <div class="text-center">
+
+                <a href="ruta.html"
+                   class="btn-back">
+
+                    ⬅ Volver a la ruta de aprendizaje
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</body>
+
+</html>
